@@ -1,0 +1,100 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+body { display: flex; flex-direction: column; color: #1b1b1b; }
+
+#topbar {
+    display: flex; align-items: center; gap: 12px;
+    padding: 8px 12px; background: #2171b5; color: #fff;
+    box-shadow: 0 1px 4px rgba(0,0,0,.3); z-index: 1000;
+}
+#topbar strong { font-size: 16px; }
+#status { font-size: 13px; opacity: .95; margin-left: auto; }
+.filebtn {
+    background: #fff; color: #2171b5; padding: 5px 12px; border-radius: 5px;
+    font-size: 13px; font-weight: 600; cursor: pointer; user-select: none;
+}
+.filebtn:hover { background: #eef5fb; }
+.srctoggle { display: flex; align-items: center; gap: 5px; font-size: 12px; cursor: pointer; user-select: none; }
+.srctoggle input { width: 15px; height: 15px; }
+
+#main { flex: 1; display: flex; min-height: 0; }
+#pane {
+    width: 320px; max-width: 80vw; overflow-y: auto;
+    background: #f4f4f4; border-right: 1px solid #ddd; padding: 10px;
+}
+#map { flex: 1; min-width: 0; }
+
+.card { background: #fff; border: 1px solid #e2e2e2; border-radius: 8px; margin-bottom: 10px; }
+.card-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 8px 10px; border-bottom: 1px solid #eee; font-weight: 600;
+}
+#stats { padding: 10px; font-size: 13px; line-height: 1.5; }
+#stats b { color: #cb181d; }
+.muted { color: #888; font-weight: 400; }
+.small { font-size: 12px; }
+.hidden { display: none !important; }
+
+#paneControls { padding: 8px 10px; border-bottom: 1px solid #eee; }
+.pinrow { display: flex; align-items: center; gap: 7px; font-size: 13px; cursor: pointer; }
+.pinrow input { width: 16px; height: 16px; }
+.grpbtns { display: flex; gap: 6px; margin-top: 8px; }
+.grpbtns button {
+    flex: 1; font-size: 12px; padding: 4px 6px; border: 1px solid #ccc;
+    background: #fafafa; border-radius: 5px; cursor: pointer;
+}
+.grpbtns button:hover { background: #eef5fb; }
+
+#flagList { padding: 4px 6px 8px; }
+.flag-section { font-size: 11px; text-transform: uppercase; letter-spacing: .04em;
+    color: #999; margin: 10px 6px 4px; }
+.flag {
+    display: flex; align-items: center; gap: 8px; padding: 4px 6px;
+    font-size: 13px; cursor: pointer; border-radius: 5px;
+}
+.flag:hover { background: #f0f6fc; }
+.flag input.tg { width: 15px; height: 15px; flex: none; }
+.flag .name { font-family: ui-monospace, Menlo, Consolas, monospace; cursor: pointer; }
+.flag .cnt { margin-left: auto; color: #aaa; font-size: 11px; }
+.flag.danger .name { color: #a50f15; font-weight: 600; }
+
+/* native colour pickers, styled as compact swatches */
+input[type="color"] {
+    -webkit-appearance: none; appearance: none;
+    padding: 0; border: 1px solid #ccc; border-radius: 3px;
+    background: none; cursor: pointer; flex: none;
+}
+input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+input[type="color"]::-webkit-color-swatch { border: none; border-radius: 2px; }
+.flag .pick { width: 22px; height: 16px; }
+#trackColor { width: 26px; height: 18px; }
+
+.linkbtn {
+    margin-left: auto; background: none; border: none; color: #2171b5;
+    font-size: 12px; text-decoration: underline; cursor: pointer; padding: 0;
+}
+
+#drop-overlay {
+    position: fixed; inset: 0; background: rgba(33,113,181,.85); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; font-weight: 700; z-index: 2000;
+}
+
+.gv-popup a { display: inline-block; margin-right: 10px; color: #2171b5; font-weight: 600; }
+.gv-popup .fl { font-family: ui-monospace, monospace; font-size: 12px; color: #a50f15; }
+.gv-popup .rm {
+    margin-top: 6px; display: inline-block; background: none; border: none;
+    color: #c0392b; cursor: pointer; font-size: 12px; text-decoration: underline; padding: 0;
+}
+
+/* transient highlight when cycling to a segment */
+.hl-flash { stroke: #ffec3d; animation: hlpulse .6s ease-in-out 3; }
+@keyframes hlpulse {
+    0%, 100% { stroke-opacity: .2; }
+    50% { stroke-opacity: .95; }
+}
+
+@media (max-width: 640px) {
+    #main { flex-direction: column; }
+    #pane { width: 100%; max-width: none; height: 45%; border-right: none; border-bottom: 1px solid #ddd; }
+}
