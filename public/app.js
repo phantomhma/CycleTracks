@@ -104,18 +104,29 @@ window.addEventListener('drop', (e) => {
 });
 
 async function sendFile(file) {
-    const source = els.overpass.checked ? 'overpass' : 'local';
-    els.status.textContent = `Analyzing ${file.name} … (${source === 'overpass' ? 'querying Overpass' : 'extracting local PBF'} + snapping)`;
-    const fd = new FormData();
-    fd.append('gpx', file, file.name);
-    fd.append('source', source);
+    const useOverpass = els.overpass.checked;
+    els.status.textContent = `Analyzing ${file.name} … (${useOverpass ? 'querying Overpass' : 'extracting local PBF'} + snapping)`;
     try {
-        const res = await fetch('/api/analyze', { method: 'POST', body: fd });
-        const json = await res.json();
-        if (!res.ok) throw new Error(json.error || res.statusText);
-        render(json);
+        let result;
+        if (useOverpass && typeof analyzeClient === 'function') {
+            // fully in-browser: works on GitHub Pages with no backend
+            result = await analyzeClient(await file.text());
+        } else {
+            // local PBF needs the Node server (osmium); not available on Pages
+            const fd = new FormData();
+            fd.append('gpx', file, file.name);
+            fd.append('source', useOverpass ? 'overpass' : 'local');
+            const res = await fetch('/api/analyze', { method: 'POST', body: fd });
+            const json = await res.json();
+            if (!res.ok) throw new Error(json.error || res.statusText);
+            result = json;
+        }
+        render(result);
     } catch (err) {
-        els.status.textContent = 'Error: ' + err.message;
+        const hint = !useOverpass
+            ? ' — local PBF mode needs the local server (npm start). On GitHub Pages, enable Overpass.'
+            : '';
+        els.status.textContent = 'Error: ' + err.message + hint;
     }
 }
 

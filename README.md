@@ -32,6 +32,19 @@ GPX upload
 - **Flag/danger rules**: `server/config.js` — edit `RELEVANT_KEYS`, `HARD_SURFACES`,
   `DANGER_VALUES` to tune what counts as dangerous. Flags are never renamed.
 
+## Run it
+
+**Hosted (GitHub Pages) — no install:** https://phantomhma.github.io/CycleTracks/
+On Pages there's no backend, so the app runs **fully in the browser**: it parses the
+GPX, queries Overpass directly (CORS mirrors: OSM-France, osm.ch), and snaps/flags in
+JS. The local-PBF toggle is unavailable there (it needs the Node server).
+
+**Local (full, incl. local-PBF mode):** see Setup below, then open http://localhost:5173.
+
+How the two analysis paths are wired:
+- Overpass (default) → runs in the browser (`public/analyze-client.js`); works on Pages.
+- Local PBF (toggle off) → posts to the Node server, which uses osmium + the PBF.
+
 ## Setup
 
 The 4.7 GB France PBF is symlinked (not copied) into `data/`. A one-time filter
