@@ -1,15 +1,18 @@
 // Minimal app-shell service worker.
 // Static assets: cache-first. API + tiles: network (with offline fallback to cache).
-const CACHE = 'cyclingtracks-v6';
+const CACHE = 'cyclingtracks-v7';
 const SHELL = [
     './',
     './index.html',
     './style.css',
     './app.js',
+    './flags.js',
+    './analyze-client.js',
     './manifest.webmanifest',
     './icons/icon.svg',
     'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
     'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
+    'https://unpkg.com/rbush@4.0.1/rbush.min.js',
 ];
 
 self.addEventListener('install', (e) => {
