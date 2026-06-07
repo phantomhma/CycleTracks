@@ -1,0 +1,13 @@
+node_modules/
+server/node_modules/
+
+# OSM data — never commit the multi-GB PBFs (symlink + generated highways extract)
+data/*.pbf
+
+# local agent/editor config
+.claude/
+
+# generated test fixture
+scripts/test.gpx
+
+*.log

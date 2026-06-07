@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>CyclingTracks — GPX surface &amp; access analyzer</title>
+    <meta name="theme-color" content="#2171b5" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header id="topbar">
+        <strong>CyclingTracks</strong>
+        <label class="filebtn">
+            Open GPX…
+            <input type="file" id="gpxInput" accept=".gpx,application/gpx+xml,text/xml" hidden />
+        </label>
+        <label class="srctoggle" title="Query live OpenStreetMap via Overpass (default). Uncheck to use the local France PBF (offline, France-only).">
+            <input type="checkbox" id="overpassToggle" checked />
+            <span>Overpass (live OSM)</span>
+        </label>
+        <span id="status">Drop or open a GPX file to analyze.</span>
+    </header>
+
+    <div id="main">
+        <aside id="pane">
+            <div id="stats" class="card hidden"></div>
+            <div class="card">
+                <div class="card-head">
+                    <span>Flags</span>
+                    <span class="muted" id="flagHint">real OSM tags</span>
+                </div>
+                <div id="paneControls" class="hidden">
+                    <label class="pinrow">
+                        <input type="checkbox" id="pinsToggle" checked />
+                        <span>Danger pins (Google sat / street view)</span>
+                    </label>
+                    <div class="pinrow">
+                        <input type="color" id="trackColor" value="#1f6fff" />
+                        <span>Track colour</span>
+                        <button id="resetColors" type="button" class="linkbtn">reset colours</button>
+                    </div>
+                    <div class="grpbtns">
+                        <button id="allDanger" type="button">Only dangerous</button>
+                        <button id="allOn" type="button">All</button>
+                        <button id="allOff" type="button">None</button>
+                    </div>
+                </div>
+                <div id="flagList"><p class="muted small">No track loaded yet.</p></div>
+            </div>
+        </aside>
+        <div id="map"></div>
+    </div>
+
+    <div id="drop-overlay" class="hidden">Drop GPX to analyze</div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
